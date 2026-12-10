@@ -11,3 +11,14 @@
 
 #~# EXPECTED
 (1; 2)
+
+#~# ORIGINAL
+a = (
+    # foo
+    true
+  )
+
+#~# EXPECTED
+a = (
+  # foo
+  true)
