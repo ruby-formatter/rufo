@@ -2221,7 +2221,7 @@ class Rufo::Formatter
     if elements
       visit_literal_elements to_ary(elements), inside_array: true, token_column: base_column
     else
-      skip_space_or_newline
+      skip_space_or_newline_in_empty_literal
     end
 
     check :on_rbracket
@@ -2353,7 +2353,7 @@ class Rufo::Formatter
         @output.insert(brace_position + 1, " ")
       end
     else
-      skip_space_or_newline
+      skip_space_or_newline_in_empty_literal
     end
 
     check :on_rbrace
@@ -3403,11 +3403,13 @@ class Rufo::Formatter
         last = :semicolon
         found_semicolon = true
       when :on_comment
-        write_line if last == :newline
+        if last == :newline
+          write_line
+          write_indent(next_indent)
+        end
 
-        write_indent if found_comment
         if current_token_value.end_with?("\n")
-          write_space
+          write_space unless last == :newline || found_comment
           write current_token_value.rstrip
           write_line
           write_indent(next_indent)
@@ -3423,6 +3425,17 @@ class Rufo::Formatter
     end
 
     found_semicolon
+  end
+
+  # Comments in an empty literal go on their own lines, and the closing token
+  # is dedented like it would be after the last element.
+  def skip_space_or_newline_in_empty_literal
+    inner = @tokens.reverse_each.take_while { |_, kind| kind != :on_rbrace && kind != :on_rbracket }
+    return skip_space_or_newline if inner.none? { |_, kind| kind == :on_comment }
+
+    skip_space
+    indent { consume_end_of_line }
+    write_indent
   end
 
   def skip_semicolons
@@ -3972,7 +3985,7 @@ class Rufo::Formatter
     end
 
     # First first token in newline if requested
-    if @want_first_token_in_line && prev_token && (prev_token[1] == :on_nl || prev_token[1] == :on_ignored_nl)
+    if @want_first_token_in_line && prev_token && (prev_token[1] == :on_nl || prev_token[1] == :on_ignored_nl || (prev_token[1] == :on_comment && prev_token[2].end_with?("\n")))
       @tokens.reverse_each do |token|
         case token[1]
         when :on_sp
