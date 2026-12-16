@@ -2207,7 +2207,7 @@ class Rufo::Formatter
 
         # A nameless double star comes as an... Integer? :-S
         visit double_star_param if double_star_param.is_a?(Array)
-        skip_space_or_newline
+        skip_space
         needs_comma = true
       end
     end

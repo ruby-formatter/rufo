@@ -391,3 +391,21 @@ def baz() ::A end
 def foo(x) !x end
 def bar(x) -x end
 def baz() ::A end
+
+#~# ORIGINAL paren_less_def_with_double_splat
+def foo **kw
+  1
+end
+
+def bar a, **kw # comment
+  2
+end
+
+#~# EXPECTED
+def foo(**kw)
+  1
+end
+
+def bar(a, **kw) # comment
+  2
+end
