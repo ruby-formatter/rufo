@@ -105,6 +105,12 @@ RSpec.describe Rufo::ErbFormatter do
       expect(result).to eql("<%# locals: (item:, variant:) %>")
     end
 
+    it "keeps embedded Ruby comments at column zero in indented tags" do
+      comment = "=begin\n\n  This is a comment.\n\n=end"
+      template = "  <%\n#{comment}\n%>\n<%=a+1%>"
+      expect(subject.format(template)).to eql("  <%\n#{comment}\n%>\n<%= a + 1 %>")
+    end
+
     it "handles ruby comments" do
       result = subject.format("<% # TODO: fix this later %>")
       expect(result).to eql("<% # TODO: fix this later %>")

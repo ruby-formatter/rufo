@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 - Fix crash when formatting an endless method with empty parentheses (`def foo() = 1`). ([#362](https://github.com/ruby-formatter/rufo/pull/362))
+- Keep Ruby block comments at the start of the line in ERB templates. ([#310](https://github.com/ruby-formatter/rufo/issues/310))
 
 ### Changed
 
