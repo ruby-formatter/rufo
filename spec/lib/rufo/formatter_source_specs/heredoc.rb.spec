@@ -427,3 +427,15 @@ EOF
 [<<-EOF.foo]
   bar
 EOF
+
+#~# ORIGINAL heredoc_in_inline_block
+foo do <<-EOS
+Random text
+EOS
+end
+
+#~# EXPECTED
+foo do <<-EOS
+Random text
+EOS
+end
