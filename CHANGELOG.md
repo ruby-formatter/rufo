@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Fixed
+- Fix a crash when chaining a second block call with no arguments or parenthesized arguments after a command with a block. ([#264](https://github.com/ruby-formatter/rufo/issues/264))
 - Fix crash when formatting an endless method with empty parentheses (`def foo() = 1`). ([#362](https://github.com/ruby-formatter/rufo/pull/362))
 
 ### Changed
