@@ -1311,6 +1311,8 @@ class Rufo::Formatter
       # However, the first style is valid too and we preserve it if it's
       # already formatted like that.
       call_info << @line
+    elsif args[0].is_a?(Array) && %i[command command_call].include?(args[0][0])
+      # In foo bar 1, 2 the continuation lines belong to bar, which already aligned them.
     elsif !args_is_def_class_or_module && @first_token_in_line && param_column == @first_token_in_line[0][1]
       # If the last line of the call is aligned with the first parameter, leave it like that:
       #

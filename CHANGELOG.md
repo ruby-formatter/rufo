@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Fixed
+- Align multiline arguments of nested command calls in a single pass. ([#195](https://github.com/ruby-formatter/rufo/issues/195))
 
 ### Changed
 

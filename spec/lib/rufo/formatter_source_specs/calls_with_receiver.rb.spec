@@ -295,3 +295,18 @@ x.y \
 #~# EXPECTED
 x.y \
   1, 2
+
+#~# ORIGINAL align arguments of a nested command in one pass
+
+obj.should match 1,
+  2,
+  3
+foo obj.bar 1,
+  2
+
+#~# EXPECTED
+obj.should match 1,
+                 2,
+                 3
+foo obj.bar 1,
+            2
