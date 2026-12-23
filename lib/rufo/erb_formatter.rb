@@ -35,9 +35,7 @@ class Rufo::ErbFormatter
     out = []
     process_erb do |(type, content)|
       if type == :code && !erb_comment?(content)
-        formatted_code = process_code(content)
-        indented_code = formatted_code.lines.join(" " * current_column)
-        out << " #{indented_code} "
+        out << indent_code(process_code(content))
       else
         out << content
       end
@@ -87,6 +85,25 @@ class Rufo::ErbFormatter
 
       enable_code_mode if token.is_a?(String) && token.start_with?("<%")
     end
+  end
+
+  def indent_code(code)
+    indent = " " * current_column
+    return " #{code.lines.join(indent)} " unless code.include?("=begin")
+
+    # Ruby requires embedded document markers at column zero, on their own lines.
+    lines = code.lines
+    comments = {}
+    Ripper.lex(code).each do |(line, _), kind, _|
+      comments[line] = true if [:on_embdoc_beg, :on_embdoc, :on_embdoc_end].include?(kind)
+    end
+    lines.each_with_index do |line, index|
+      next if index == 0 || comments[index + 1]
+      line.prepend(indent)
+    end
+    prefix = comments[1] ? "\n" : " "
+    suffix = comments[lines.size] ? "\n" : " "
+    prefix + lines.join + suffix
   end
 
   def process_code(code_str)
