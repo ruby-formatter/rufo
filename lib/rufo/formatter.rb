@@ -1291,6 +1291,8 @@ class Rufo::Formatter
     # We align call parameters to the first paramter
     indent(needed_indent) do
       visit_exps to_ary(args), with_lines: false
+      # Flush a trailing heredoc before leaving the argument indentation.
+      skip_space unless @heredocs.empty?
     end
 
     if call_info && call_info.size > 2
@@ -3768,7 +3770,14 @@ class Rufo::Formatter
       end
       visit_exps exps, with_indent: false, with_lines: false
 
-      consume_space
+      # Skipping spaces before a trailing comment can flush a pending heredoc.
+      skip_space
+      if @last_was_heredoc
+        consume_end_of_line
+        write_line unless @last_was_newline
+      else
+        consume_space
+      end
 
       return
     end

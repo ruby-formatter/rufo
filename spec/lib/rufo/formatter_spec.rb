@@ -95,6 +95,11 @@ RSpec.describe Rufo::Formatter do
     end
   end
 
+  describe "inline heredocs" do
+    assert_format "foo do puts <<~EOS  \nRandom text\nEOS\nend\n",
+                  "foo do puts <<~EOS\n              Random text\n            EOS\nend\n"
+  end
+
   # Empty
   describe "empty" do
     assert_format "", ""
