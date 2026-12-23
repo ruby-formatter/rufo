@@ -2061,7 +2061,7 @@ class Rufo::Formatter
       skip_space
     end
 
-    format_endless_method if current_token_kind == :on_op
+    format_endless_method if current_token_kind == :on_op && current_token_value == "="
 
     visit body
   end
