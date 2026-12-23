@@ -1229,8 +1229,12 @@ class Rufo::Formatter
     end
 
     visit name
-    consume_space_after_command_name
-    visit_command_args(args, base_column)
+    if args && args[0] == :arg_paren
+      visit_call_at_paren(node, args)
+    elsif args
+      consume_space_after_command_name
+      visit_command_args(args, base_column)
+    end
 
     # Only set it after we visit the call after the dot,
     # so we remember the outmost dot position
@@ -2057,7 +2061,7 @@ class Rufo::Formatter
       skip_space
     end
 
-    format_endless_method if current_token_kind == :on_op
+    format_endless_method if current_token_kind == :on_op && current_token_value == "="
 
     visit body
   end

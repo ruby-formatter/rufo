@@ -70,3 +70,21 @@ a = ( #X
     2,
   ]
 }
+
+#~# ORIGINAL issue 363 receiver preserved after trailing comment before leading dot
+it "x" do
+  expect { foo } # trailing comment
+    .to output(/x/).to_stdout
+  expect(bar).to eq([
+    1,
+  ])
+end
+
+#~# EXPECTED
+it "x" do
+  expect { foo } # trailing comment
+    .to output(/x/).to_stdout
+  expect(bar).to eq([
+    1,
+  ])
+end
