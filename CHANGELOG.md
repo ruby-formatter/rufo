@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Fix a crash when chaining a second block call with no arguments or parenthesized arguments after a command with a block. ([#264](https://github.com/ruby-formatter/rufo/issues/264))
 - Fix crash when formatting a one-line method whose body starts with an operator (`def foo(x) !x end`). ([#366](https://github.com/ruby-formatter/rufo/pull/366))
 - Fix crash when formatting an endless method with empty parentheses (`def foo() = 1`). ([#362](https://github.com/ruby-formatter/rufo/pull/362))
+- Fix comments being mangled inside an empty hash, array or parentheses. ([#311](https://github.com/ruby-formatter/rufo/issues/311))
 - Fix method receiver being deleted after a comment inside parentheses or before a leading-dot call. ([#359](https://github.com/ruby-formatter/rufo/pull/359))
 - Fix invalid code for keyword arguments in a parenthesis-less method definition. ([#341](https://github.com/ruby-formatter/rufo/pull/341))
 - Fix handling of `<%-` ERB tag. ([#353](https://github.com/ruby-formatter/rufo/pull/353))
