@@ -179,3 +179,29 @@
   foo: "bar",
   bar: "foo",
 }
+
+#~# ORIGINAL issue_311
+foo %i[
+  bar
+], kwarg: {
+  # TODO
+}
+
+#~# EXPECTED
+foo %i[
+      bar
+    ], kwarg: {
+         # TODO
+       }
+
+#~# ORIGINAL
+a = {
+  # foo
+  # bar
+}
+
+#~# EXPECTED
+a = {
+  # foo
+  # bar
+}

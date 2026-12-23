@@ -297,3 +297,13 @@ x = [{
   "bar",
   "foo",
 ]
+
+#~# ORIGINAL
+a = [
+  # foo
+]
+
+#~# EXPECTED
+a = [
+  # foo
+]

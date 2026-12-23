@@ -381,3 +381,13 @@ end
 def foo(a:)
   a
 end
+
+#~# ORIGINAL one_line_def_with_unary_operator_body
+def foo(x) !x end
+def bar(x)    -x end
+def baz() ::A end
+
+#~# EXPECTED
+def foo(x) !x end
+def bar(x) -x end
+def baz() ::A end
