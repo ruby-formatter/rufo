@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Fixed
+
+### Changed
+
+### Added
+
+## [0.18.3] - 2026-12-23
+
+### Fixed
 - Keep `end` on a separate line after a heredoc that starts on the same line as `do`. ([#326](https://github.com/ruby-formatter/rufo/issues/326))
 - Fix a crash when chaining a second block call with no arguments or parenthesized arguments after a command with a block. ([#264](https://github.com/ruby-formatter/rufo/issues/264))
 - Fix crash when formatting a one-line method whose body starts with an operator (`def foo(x) !x end`). ([#366](https://github.com/ruby-formatter/rufo/pull/366))
