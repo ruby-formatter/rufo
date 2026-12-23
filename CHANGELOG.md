@@ -8,10 +8,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 - Fix crash when formatting an endless method with empty parentheses (`def foo() = 1`). ([#362](https://github.com/ruby-formatter/rufo/pull/362))
+- Fix method receiver being deleted after a comment inside parentheses or before a leading-dot call. ([#359](https://github.com/ruby-formatter/rufo/pull/359))
+- Fix invalid code for keyword arguments in a parenthesis-less method definition. ([#341](https://github.com/ruby-formatter/rufo/pull/341))
+- Fix handling of `<%-` ERB tag. ([#353](https://github.com/ruby-formatter/rufo/pull/353))
+- Fix ERB formatting for `yield` with arguments and `case`/`when` blocks. ([#354](https://github.com/ruby-formatter/rufo/pull/354))
 
 ### Changed
 
 ### Added
+- Add Ruby 4.0 to test runs on CI. ([#356](https://github.com/ruby-formatter/rufo/pull/356))
 
 ## [0.18.2] - 2025-12-24
 
