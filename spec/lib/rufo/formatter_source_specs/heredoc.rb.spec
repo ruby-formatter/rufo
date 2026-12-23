@@ -439,3 +439,27 @@ foo do <<-EOS
 Random text
 EOS
 end
+
+#~# ORIGINAL heredoc_in_inline_block_command_args
+foo do puts <<~EOS  
+Random text
+EOS
+end
+
+#~# EXPECTED
+foo do puts <<~EOS
+              Random text
+            EOS
+end
+
+#~# ORIGINAL heredoc_as_last_command_arg_with_comment
+foo bar, <<~EOS # comment
+  x
+EOS
+baz
+
+#~# EXPECTED
+foo bar, <<~EOS # comment
+      x
+    EOS
+baz

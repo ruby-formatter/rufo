@@ -111,6 +111,16 @@ RSpec.describe Rufo::ErbFormatter do
       expect(subject.format(template)).to eql("  <%\n#{comment}\n%>\n<%= a + 1 %>")
     end
 
+    it "indents code after an embedded document" do
+      template = "<%\n=begin\nc\n=end\nfoo\n%>"
+      expect(subject.format(template)).to eql("<%\n=begin\nc\n=end\n  foo %>")
+    end
+
+    it "keeps code around an embedded document in an indented tag" do
+      template = "<div>\n  <%\n    x = 1\n=begin\ncomment\n=end\n    y = 2\n  %>\n</div>"
+      expect(subject.format(template)).to eql("<div>\n  <% x = 1\n=begin\ncomment\n=end\n     y = 2 %>\n</div>")
+    end
+
     it "handles ruby comments" do
       result = subject.format("<% # TODO: fix this later %>")
       expect(result).to eql("<% # TODO: fix this later %>")

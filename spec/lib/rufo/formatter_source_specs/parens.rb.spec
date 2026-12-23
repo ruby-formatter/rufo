@@ -22,3 +22,25 @@ a = (
 a = (
   # foo
   true)
+
+#~# ORIGINAL comment in empty parens
+a = (
+  # foo
+)
+
+#~# EXPECTED
+a = (
+  # foo
+)
+
+#~# ORIGINAL comments in empty call parens
+foo(
+  # foo
+  # bar
+)
+
+#~# EXPECTED
+foo(
+  # foo
+  # bar
+)
