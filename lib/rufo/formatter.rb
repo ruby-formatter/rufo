@@ -1138,7 +1138,7 @@ class Rufo::Formatter
         end
       end
     else
-      skip_space_or_newline
+      skip_space_or_newline_in_empty_literal
     end
 
     # If the closing parentheses matches the indent of the first parameter,
@@ -2087,6 +2087,11 @@ class Rufo::Formatter
     _, exps = node
 
     consume_token :on_lparen
+    if exps == [[:void_stmt]]
+      skip_space_or_newline_in_empty_literal
+      return consume_token :on_rparen
+    end
+
     skip_space_or_newline
 
     heredoc = current_token_kind == :on_heredoc_beg
@@ -3433,15 +3438,29 @@ class Rufo::Formatter
     found_semicolon
   end
 
-  # Comments in an empty literal go on their own lines, and the closing token
+  # Comments in an empty literal or parentheses go on their own lines, and the closing token
   # is dedented like it would be after the last element.
   def skip_space_or_newline_in_empty_literal
-    inner = @tokens.reverse_each.take_while { |_, kind| kind != :on_rbrace && kind != :on_rbracket }
-    return skip_space_or_newline if inner.none? { |_, kind| kind == :on_comment }
+    return skip_space_or_newline unless comment_ahead?
 
     skip_space
     indent { consume_end_of_line }
     write_indent
+  end
+
+  # Whether a comment comes before the next token that is not a space or newline.
+  def comment_ahead?
+    @tokens.reverse_each do |_, kind|
+      case kind
+      when :on_sp, :on_nl, :on_ignored_nl
+        next
+      when :on_comment
+        return true
+      else
+        return false
+      end
+    end
+    false
   end
 
   def skip_semicolons
