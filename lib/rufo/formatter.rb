@@ -1830,7 +1830,7 @@ class Rufo::Formatter
         write "("
         next_token
         skip_space_or_newline
-      elsif !has_paren && !consume_space
+      elsif exp[0] != :paren && !consume_space
         write_space
       end
 
