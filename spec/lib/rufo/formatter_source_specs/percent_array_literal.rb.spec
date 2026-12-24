@@ -164,3 +164,31 @@ end
 
 #~# EXPECTED
 %I( one two #{1} )
+
+#~# ORIGINAL
+
+%w[ one\   two\  ]
+
+#~# EXPECTED
+%w[ one\  two\  ]
+
+#~# ORIGINAL
+
+%w[one two\ ]
+
+#~# EXPECTED
+%w[one two\ ]
+
+#~# ORIGINAL
+
+%W[git tag -m Version\ #{version}   #{tag}]
+
+#~# EXPECTED
+%W[git tag -m Version\ #{version} #{tag}]
+
+#~# ORIGINAL
+
+%I[one\ #{ 1 }]
+
+#~# EXPECTED
+%I[one\ #{1}]
