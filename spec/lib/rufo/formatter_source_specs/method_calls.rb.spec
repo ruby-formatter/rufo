@@ -824,3 +824,91 @@ class Foo
     )
   end
 end
+
+#~# ORIGINAL keyword arguments on the next line after a positional argument (issue 374)
+
+validates :name, presence: true,
+  length: { maximum: 10 }
+
+#~# EXPECTED
+validates :name, presence: true,
+                 length: { maximum: 10 }
+
+#~# ORIGINAL keyword arguments on many lines after a positional argument
+
+class Foo
+  has_many :bars, class_name: "Baz", # comment
+    foreign_key: :baz_id,
+    # another comment
+    dependent: :destroy
+end
+
+#~# EXPECTED
+class Foo
+  has_many :bars, class_name: "Baz", # comment
+                  foreign_key: :baz_id,
+                  # another comment
+                  dependent: :destroy
+end
+
+#~# ORIGINAL keyword arguments with a hash rocket after a positional argument
+
+foo.bar a, :b => 1,
+  :c => 2
+
+#~# EXPECTED
+foo.bar a, :b => 1,
+           :c => 2
+
+#~# ORIGINAL keyword arguments after a positional argument and before a block
+
+it "works", foo: 1,
+  bar: 2 do
+  baz
+end
+
+#~# EXPECTED
+it "works", foo: 1,
+            bar: 2 do
+  baz
+end
+
+#~# ORIGINAL keyword arguments that start on the next line
+
+foo a,
+  b: 1,
+  c: 2
+
+#~# EXPECTED
+foo a,
+  b: 1,
+  c: 2
+
+#~# ORIGINAL array literal as the last argument with elements on the next line
+
+foo a, [1,
+  2]
+
+#~# EXPECTED
+foo a, [1,
+        2]
+
+#~# ORIGINAL binary operator in the last argument with an operand on the next line
+
+foo a, b &&
+  c
+
+#~# EXPECTED
+foo a, b &&
+       c
+
+#~# ORIGINAL percent array literal on the next line
+
+foo a,
+  in: %w(b
+         c)
+
+#~# EXPECTED
+foo a,
+  in: %w(b
+         c)
