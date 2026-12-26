@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Fixed
+- Keep an escaped space at the end of a word or before an interpolation in `%w`, `%W`, `%i` and `%I` arrays. ([#375](https://github.com/ruby-formatter/rufo/pull/375))
+- Keep the space in `not (x) && y`, because `not(x) && y` means something else. ([#378](https://github.com/ruby-formatter/rufo/pull/378))
 - Align multiline arguments of nested command calls in a single pass. ([#195](https://github.com/ruby-formatter/rufo/issues/195))
 
 ### Changed

@@ -1842,7 +1842,7 @@ class Rufo::Formatter
         write "("
         next_token
         skip_space_or_newline
-      elsif !has_paren && !consume_space
+      elsif exp[0] != :paren && !consume_space
         write_space
       end
 
@@ -2297,7 +2297,7 @@ class Rufo::Formatter
       elements.each_with_index do |elem, i|
         if elem[0] == :@tstring_content
           # elem is [:@tstring_content, string, [1, 5]
-          write elem[1].strip
+          write elem[1]
           next_token
         else
           visit elem

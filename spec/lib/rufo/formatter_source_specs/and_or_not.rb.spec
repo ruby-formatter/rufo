@@ -35,6 +35,13 @@ not(x)
 
 #~# ORIGINAL
 
+not (x) && y
+
+#~# EXPECTED
+not (x) && y
+
+#~# ORIGINAL
+
 not((a, b = 1, 2))
 
 #~# EXPECTED
