@@ -107,6 +107,12 @@ class Rufo::Formatter
     # First non-space token in this line
     @first_token_in_line = nil
 
+    # Indent of the written line where the above token ended up
+    @first_token_in_line_indent = nil
+
+    # Indent of the line that is being written
+    @current_line_indent = 0
+
     # Do we want to compute the above?
     @want_first_token_in_line = false
 
@@ -1287,6 +1293,7 @@ class Rufo::Formatter
 
     old_want_first_token_in_line = @want_first_token_in_line
     @want_first_token_in_line = true
+    old_first_token_in_line = @first_token_in_line
 
     # We align call parameters to the first paramter
     indent(needed_indent) do
@@ -1324,7 +1331,13 @@ class Rufo::Formatter
       #
       #     foo 1,
       #       2
-      @line_to_call_info[base_line] = [0, needed_indent - next_indent, true, @line, @line]
+      #
+      # But leave it alone if the last line isn't aligned with the first parameter:
+      #
+      #     foo 1, a: 2,
+      #            b: 3
+      aligned_with_first_param = @first_token_in_line.equal?(old_first_token_in_line) || @first_token_in_line_indent == needed_indent
+      @line_to_call_info[base_line] = [0, needed_indent - next_indent, true, @line, @line] if aligned_with_first_param
     end
 
     @want_first_token_in_line = old_want_first_token_in_line
@@ -3889,11 +3902,13 @@ class Rufo::Formatter
     @output << "\n"
     @last_was_newline = true
     @column = 0
+    @current_line_indent = 0
     @line += 1
   end
 
   def write_indent(indent = @indent)
     @output << (" " * indent)
+    @current_line_indent = indent if @column.zero?
     @column += indent
   end
 
@@ -4021,6 +4036,7 @@ class Rufo::Formatter
 
   def next_token
     prev_token = self.current_token
+    @first_token_in_line_indent = @current_line_indent if prev_token.equal?(@first_token_in_line)
 
     @tokens.pop
 
