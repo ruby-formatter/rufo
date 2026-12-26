@@ -65,3 +65,10 @@ end
 
 #~# EXPECTED
 ->(x) { }
+
+#~# ORIGINAL lambda without keyword arguments
+
+->(x,**nil) { x }
+
+#~# EXPECTED
+->(x, **nil) { x }

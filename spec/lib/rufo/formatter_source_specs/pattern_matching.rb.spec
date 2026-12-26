@@ -1037,3 +1037,32 @@ end => { foo: }
 case x
 in true
 end => { foo: }
+
+#~# ORIGINAL hash pattern with nil rest
+
+case x
+in {a: 1, **nil}
+  1
+in {  ** nil }
+  2
+in a:,**nil
+  3
+in **nil
+  4
+in Point[x:, **nil]
+  5
+end
+
+#~# EXPECTED
+case x
+in { a: 1, **nil }
+  1
+in { **nil }
+  2
+in a:, **nil
+  3
+in **nil
+  4
+in Point[x:, **nil]
+  5
+end
