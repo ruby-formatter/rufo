@@ -1137,7 +1137,7 @@ class Rufo::Formatter
           skip_space_or_newline
         end
       else
-        if needs_trailing_newline && !found_comma
+        if needs_trailing_newline && !found_comma && @heredocs.empty?
           write "," if trailing_commas && want_trailing_comma && !@last_was_heredoc
           consume_end_of_line
           write_indent
@@ -2125,7 +2125,7 @@ class Rufo::Formatter
     end
 
     skip_space_or_newline
-    write "\n" if heredoc
+    write "\n" if heredoc && @heredocs.empty?
     consume_token :on_rparen
   end
 
@@ -2835,7 +2835,7 @@ class Rufo::Formatter
     end
     @literal_elements_level = nil
 
-    if needs_trailing_comma
+    if needs_trailing_comma && @heredocs.empty?
       if !wrote_comma && trailing_commas
         if @last_was_heredoc
           @output.insert(@end_of_heredoc_position, ",")
