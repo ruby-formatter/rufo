@@ -120,6 +120,15 @@ class Rufo::Formatter
     # go here, so we don't break them when indenting/dedenting stuff
     @unmodifiable_string_lines = {}
 
+    # Maps a line that was aligned with an expression on an earlier line
+    # to the line of that expression. Dedenting a call keeps such a line
+    # where it is when the expression's line is not moved. For example:
+    #
+    #     foo b ||
+    #         c,
+    #       d
+    @line_to_aligned_line = {}
+
     # Position of comments that occur at the end of a line
     @comments_positions = []
 
@@ -1891,6 +1900,7 @@ class Rufo::Formatter
     # end
     needed_indent = @column == @indent ? next_indent : @column
     base_column = @column
+    base_line = @line
     token_column = current_token_column
 
     visit left
@@ -1915,7 +1925,8 @@ class Rufo::Formatter
                          want_space: needs_space,
                          needed_indent: needed_indent,
                          token_column: token_column,
-                         base_column: base_column
+                         base_column: base_column,
+                         base_line: base_line
     else
       write_space
       visit right
@@ -3912,7 +3923,7 @@ class Rufo::Formatter
     @column += indent
   end
 
-  def indent_after_space(node, sticky: false, want_space: true, needed_indent: next_indent, token_column: nil, base_column: nil)
+  def indent_after_space(node, sticky: false, want_space: true, needed_indent: next_indent, token_column: nil, base_column: nil, base_line: nil)
     skip_space
 
     case current_token_kind
@@ -3923,10 +3934,12 @@ class Rufo::Formatter
 
       if token_column && base_column && token_column == current_token_column
         # If the expression is aligned with the one above, keep it like that
+        first_line = @line
         indent(base_column) do
           write_indent
           visit node
         end
+        (first_line..@line).each { |line| @line_to_aligned_line[line] ||= base_line } if base_line
       else
         indent(needed_indent) do
           write_indent
@@ -4121,6 +4134,9 @@ class Rufo::Formatter
         @line_to_call_info.delete(line)
 
         next if @unmodifiable_string_lines[line]
+
+        aligned_line = @line_to_aligned_line[line]
+        next if aligned_line && aligned_line <= first_line
 
         current_line = lines[line]
         current_line = current_line[diff..-1] if diff >= 0
