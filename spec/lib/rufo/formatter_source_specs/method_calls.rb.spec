@@ -912,3 +912,36 @@ foo a,
 foo a,
   in: %w(b
          c)
+
+#~# ORIGINAL binary operator in the first argument with an operand on the next line (issue 382)
+
+foo b ||
+  c,
+  d
+
+#~# EXPECTED
+foo b ||
+    c,
+  d
+
+#~# ORIGINAL binary operator in the first argument with an operand aligned with the first argument
+
+foo b ||
+    c,
+  d
+
+#~# EXPECTED
+foo b ||
+    c,
+  d
+
+#~# ORIGINAL arithmetic operator in the first argument with an operand on the next line
+
+foo b +
+  c,
+  d
+
+#~# EXPECTED
+foo b +
+    c,
+  d
