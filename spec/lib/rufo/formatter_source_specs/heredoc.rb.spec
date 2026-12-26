@@ -463,3 +463,45 @@ foo bar, <<~EOS # comment
       x
     EOS
 baz
+
+#~# ORIGINAL heredoc_followed_by_closing_paren_of_multiline_call
+foo(
+  a: 1,
+  b: <<-EOF) do |c|
+  text
+  EOF
+  c
+end
+
+#~# EXPECTED
+foo(
+  a: 1,
+  b: <<-EOF) do |c|
+  text
+  EOF
+  c
+end
+
+#~# ORIGINAL heredoc_followed_by_closing_bracket_of_multiline_array
+[
+  1,
+  <<-EOF]
+  text
+  EOF
+
+#~# EXPECTED
+[
+  1,
+  <<-EOF]
+  text
+  EOF
+
+#~# ORIGINAL heredoc_followed_by_closing_paren
+(<<-EOF).foo
+  text
+EOF
+
+#~# EXPECTED
+(<<-EOF).foo
+  text
+EOF
