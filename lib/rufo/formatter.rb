@@ -1295,7 +1295,10 @@ class Rufo::Formatter
       skip_space unless @heredocs.empty?
     end
 
-    if call_info && call_info.size > 2
+    # In foo bar 1, 2 the continuation lines belong to bar, which already aligned them.
+    nested_command = args[0].is_a?(Array) && %i[command command_call].include?(args[0][0])
+
+    if call_info && call_info.size > 2 && !nested_command
       # A call like:
       #
       #     foo, 1, [
@@ -1316,7 +1319,7 @@ class Rufo::Formatter
       #
       #     foo 1,
       #         2
-    elsif !args_is_def_class_or_module && @first_token_in_line && base_column + INDENT_SIZE == @first_token_in_line[0][1]
+    elsif !args_is_def_class_or_module && !nested_command && !sole_paren_call?(args) && @first_token_in_line && base_column + INDENT_SIZE == @first_token_in_line[0][1]
       # Otherwise, align it just by two spaces (so we need to dedent, we fake a dedent here)
       #
       #     foo 1,
@@ -1325,6 +1328,15 @@ class Rufo::Formatter
     end
 
     @want_first_token_in_line = old_want_first_token_in_line
+  end
+
+  # Is the only argument a call with parentheses, as in foo bar(1,
+  # 2)? Its continuation lines are aligned inside those parentheses.
+  def sole_paren_call?(args)
+    return false unless args[0] == :args_add_block && args[1].size == 1
+
+    node = args[1][0]
+    node[0] == :method_add_arg && node[2][0] == :arg_paren
   end
 
   def visit_call_with_block(node)
