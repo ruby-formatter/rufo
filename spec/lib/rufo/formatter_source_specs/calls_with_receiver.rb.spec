@@ -295,3 +295,75 @@ x.y \
 #~# EXPECTED
 x.y \
   1, 2
+
+#~# ORIGINAL align arguments of a nested command in one pass
+
+obj.should match 1,
+  2,
+  3
+foo obj.bar 1,
+  2
+
+#~# EXPECTED
+obj.should match 1,
+                 2,
+                 3
+foo obj.bar 1,
+            2
+
+#~# ORIGINAL align a nested command in one pass when the inner call has parentheses
+
+foo bar(1,
+  2)
+
+#~# EXPECTED
+foo bar(1,
+        2)
+
+#~# ORIGINAL align a nested command in one pass when the inner call has an array
+
+foo bar 1, [
+  2,
+]
+
+#~# EXPECTED
+foo bar 1, [
+          2,
+        ]
+
+#~# ORIGINAL align a nested command in one pass when the inner call has a hash
+
+foo bar 1, {
+  a: 2,
+}
+
+#~# EXPECTED
+foo bar 1, {
+          a: 2,
+        }
+
+#~# ORIGINAL align a nested command in one pass with an argument after the array
+
+foo bar 1, [
+  2,
+  3,
+], 4
+
+#~# EXPECTED
+foo bar 1, [
+          2,
+          3,
+        ], 4
+
+#~# ORIGINAL align a dot chain argument of a nested command in one pass
+
+expect(x).to receive(:foo)
+  .and_return(1)
+allow(File).to receive(:directory?).
+  with("spec").and_return(false)
+
+#~# EXPECTED
+expect(x).to receive(:foo)
+               .and_return(1)
+allow(File).to receive(:directory?).
+                 with("spec").and_return(false)
