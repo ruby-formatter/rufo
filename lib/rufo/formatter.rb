@@ -2066,7 +2066,6 @@ class Rufo::Formatter
         end
 
         skip_space_or_newline
-        consume_keyword("nil") if current_token[1] == :on_kw
         check :on_rparen
         if broken_across_line
           write_line
@@ -2205,8 +2204,12 @@ class Rufo::Formatter
         consume_op "**" # here
         skip_space_or_newline
 
-        # A nameless double star comes as an... Integer? :-S
-        visit double_star_param if double_star_param.is_a?(Array)
+        if double_star_param == :nil
+          consume_keyword "nil"
+        elsif double_star_param.is_a?(Array)
+          # A nameless double star comes as an... Integer? :-S
+          visit double_star_param
+        end
         skip_space_or_newline
         needs_comma = true
       end
@@ -3337,7 +3340,10 @@ class Rufo::Formatter
       if rest || op?("**")
         consume_space
         consume_op "**"
-        if rest
+        skip_space
+        if rest == [:var_field, :nil]
+          consume_keyword "nil"
+        elsif rest
           visit rest
         end
       end
@@ -4262,6 +4268,10 @@ class Rufo::Formatter
       node_line(node[1], beginning: beginning)
     when :hshptn
       _, _, elements, rest = node
+      # There's no line number info for `**nil`.
+      rest = nil if rest == [:var_field, :nil]
+      return current_token_line if elements.empty? && rest.nil?
+
       elem = if beginning
           (elements[0] && elements[0][0]) || rest
         else

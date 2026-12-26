@@ -278,3 +278,13 @@ map { _1**2 }
 
 #~# EXPECTED
 map { _1 ** 2 }
+
+#~# ORIGINAL block without keyword arguments
+foo { |x,**nil| x }
+foo do |**nil|
+end
+
+#~# EXPECTED
+foo { |x, **nil| x }
+foo do |**nil|
+end
