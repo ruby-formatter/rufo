@@ -354,3 +354,16 @@ foo bar 1, [
           2,
           3,
         ], 4
+
+#~# ORIGINAL align a dot chain argument of a nested command in one pass
+
+expect(x).to receive(:foo)
+  .and_return(1)
+allow(File).to receive(:directory?).
+  with("spec").and_return(false)
+
+#~# EXPECTED
+expect(x).to receive(:foo)
+               .and_return(1)
+allow(File).to receive(:directory?).
+                 with("spec").and_return(false)
